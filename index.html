@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADVANCED.gg Jar Widget</title>
+  <style>
+    body {
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    #jar-container {
+      display: inline-block;
+      position: relative;
+    }
+
+    #jar {
+      width: 250px; /* larger jar */
+      cursor: pointer;
+      transition: transform 0.6s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      border-radius: 10px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .spin {
+      animation: spin 1s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div id="jar-container">
+    <img id="jar" src="https://advanced.gg/cdn/shop/files/ADV-Focus-PineappleDragonFruit-01.png?v=1754069741&width=700" alt="ADVANCED.gg Jar">
+  </div>
+
+  <script>
+    const jar = document.getElementById('jar');
+
+    // Function to add spin class
+    function spinJar() {
+      jar.classList.add('spin');
+      setTimeout(() => { jar.classList.remove('spin'); }, 1000); // remove after animation duration
+    }
+
+    // Spin every 5 seconds
+    setInterval(spinJar, 5000);
+  </script>
+</body>
+</html>
